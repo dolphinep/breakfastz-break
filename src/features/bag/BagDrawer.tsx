@@ -1,3 +1,4 @@
+import { Price } from "@/components/Price";
 import { Link } from "@tanstack/react-router";
 import { Minus, Plus, X } from "lucide-react";
 import { useEffect, useRef } from "react";
@@ -46,7 +47,7 @@ export function BagDrawer() {
                   </span>
                   <span className="line__body">
                     <span className="line__name">{l.product.name}</span>
-                    <span className="line__meta">Size {l.size} · {baht(l.product.price)}</span>
+                    <span className="line__meta">Size {l.size} · <Price p={l.product} /></span>
                     <span className="qty">
                       <button type="button" aria-label={`One less ${l.product.name}`} onClick={() => bag.setQty(l.slug, l.size, l.qty - 1)}>
                         <Minus size={16} aria-hidden="true" />

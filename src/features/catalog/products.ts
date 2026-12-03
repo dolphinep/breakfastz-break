@@ -22,6 +22,8 @@ export type Product = {
   /** Tile field behind the flat lay. */
   tile: ColorId;
   price: number;
+  /** Winter sale, percent off (sample data for the demo store). */
+  sale?: number;
   fact: string;
   fabric: string;
   sizes: string[];
@@ -103,6 +105,7 @@ export const products: Product[] = [
     color: "deep",
     tile: "foam",
     price: 2690,
+    sale: 20,
     fact: "Double pleat, wide leg",
     fabric: "Cotton gabardine",
     sizes: ["28", "30", "32", "34", "36"],
@@ -116,6 +119,7 @@ export const products: Product[] = [
     color: "deep",
     tile: "sand",
     price: 2290,
+    sale: 30,
     fact: "Relaxed, six pockets",
     fabric: "Cotton ripstop",
     sizes: ["28", "30", "32", "34", "36"],
@@ -129,6 +133,7 @@ export const products: Product[] = [
     color: "sand",
     tile: "aqua",
     price: 1490,
+    sale: 20,
     fact: "Wide leg, cotton twill",
     fabric: "Cotton twill, 280 gsm",
     sizes: ["28", "30", "32", "34", "36"],
@@ -155,6 +160,7 @@ export const products: Product[] = [
     color: "deep",
     tile: "aqua",
     price: 690,
+    sale: 30,
     fact: "Same tee, deep water",
     fabric: "100% cotton jersey, 240 gsm, garment dyed",
     sizes: ["S", "M", "L", "XL"],
@@ -183,7 +189,7 @@ export const products: Product[] = [
     price: 1790,
     fact: "Rib knit, cotton blend",
     fabric: "Cotton and recycled nylon, 5 gauge rib",
-    sizes: ["S", "M", "L"],
+    sizes: ["S", "M", "L", "XL"],
     description: "Ribs that run like the lines a wave leaves on sand. Heavy enough for air-conditioned offices.",
   },
   {
@@ -194,6 +200,7 @@ export const products: Product[] = [
     color: "aqua",
     tile: "sand",
     price: 890,
+    sale: 20,
     fact: "Quick dry, mesh lined",
     fabric: "Recycled polyester, quick dry",
     sizes: ["S", "M", "L", "XL"],
@@ -220,6 +227,7 @@ export const products: Product[] = [
     color: "sand",
     tile: "foam",
     price: 490,
+    sale: 20,
     fact: "Canvas, fits a towel",
     fabric: "12 oz cotton canvas",
     sizes: ["One size"],
@@ -230,6 +238,11 @@ export const products: Product[] = [
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug);
 
 export const imageOf = (p: Pick<Product, "slug">) => `/products/${p.slug}.webp`;
+
+/** What the piece costs today: the sale price when it is on sale, rounded down to ten baht. */
+export const priceOf = (p: Pick<Product, "price" | "sale">) => (p.sale ? Math.floor((p.price * (100 - p.sale)) / 1000) * 10 : p.price);
+
+export const SALE = { until: "31 Dec 2026", upTo: 30 } as const;
 
 export const baht = (n: number) => `฿${n.toLocaleString("en-US")}`;
 

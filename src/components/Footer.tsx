@@ -39,6 +39,10 @@ export function Footer() {
             BREAK is a demo store built in a{" "}
             <a href={site.madeBy.url}>breakfastz</a> episode. Nothing here is for sale; product photos are generated.
           </p>
+          <p>
+            PANTONE® is a trademark of Pantone LLC; this store is not connected to Pantone. The colour on screen is an estimate
+            (#85CED1): compare a physical swatch before printing or dyeing anything. Sale prices are sample data.
+          </p>
         </div>
       </div>
       <div className="footer__last">

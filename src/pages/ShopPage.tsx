@@ -1,20 +1,20 @@
 import { Link, useSearch } from "@tanstack/react-router";
 import { ProductTile } from "@/components/ProductTile";
-import { categories, products } from "@/features/catalog/products";
+import { SALE, categories, products } from "@/features/catalog/products";
 
 // Three double tiles fill the four-column grid exactly (15 + 3 × 3 = 24 cells).
 const FEATURED = new Set(["harbour-coat", "ebb-trousers", "ripple-knit"]);
 
 export function ShopPage() {
   const { c } = useSearch({ from: "/shop" });
-  const list = c ? products.filter((p) => p.category === c) : products;
-  const active = categories.find((x) => x.id === c);
+  const list = c === "sale" ? products.filter((p) => p.sale) : c ? products.filter((p) => p.category === c) : products;
+  const active = c === "sale" ? { label: `Winter sale, up to ${SALE.upTo}% off` } : categories.find((x) => x.id === c);
   return (
     <section className="page shop" aria-labelledby="shop-title">
       <div className="shop__head">
-        <h1 id="shop-title">{active ? `${active.label}, Season 27` : `Season 27, all ${products.length} pieces`}</h1>
-        <p className="shop__sub">
-          {list.length} {list.length === 1 ? "piece" : "pieces"} · Season 27, Aqua Splash
+        <h1 id="shop-title" data-rise="">{c === "sale" ? active!.label : active ? `${active.label}, Season 27` : `Season 27, all ${products.length} pieces`}</h1>
+        <p className="shop__sub" data-rise="">
+          {list.length} {list.length === 1 ? "piece" : "pieces"} · {c === "sale" ? `until ${SALE.until}` : "Season 27, Aqua Splash"}
         </p>
       </div>
       <nav className="filters" aria-label="Filter by category">
@@ -26,6 +26,9 @@ export function ShopPage() {
             {x.label}
           </Link>
         ))}
+        <Link to="/shop" search={{ c: "sale" }} className="filter filter--sale" aria-current={c === "sale" ? "page" : undefined}>
+          Sale
+        </Link>
       </nav>
       <div className="catalogue">
         {list.map((p, i) => (

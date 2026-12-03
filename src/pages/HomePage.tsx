@@ -5,17 +5,33 @@ import { bag } from "@/features/bag/bag";
 import { BreakClock } from "@/features/break-time/BreakClock";
 import { baht, fieldOf, imageOf, productBySlug, products } from "@/features/catalog/products";
 import { contrast } from "@/lib/contrast";
+import { useChipAside } from "@/features/hero/useChipAside";
 
 function Hero() {
+  const { chip, copy, aside } = useChipAside();
+  const aqua = colors.aqua;
   return (
     <section className="hero" aria-labelledby="hero-title">
       <picture className="hero__media">
         <img src="/look/campaign.webp" alt="A model in the Harbour Coat in Aqua Splash, alone in a pale stone gallery" width={1536} height={864} fetchPriority="high" />
       </picture>
-      <div className="hero__copy">
+      <div className="hero__track">
+        <div ref={chip} className="hero__chip">
+          <span className="hero__chip-field" style={{ background: aqua.hex }} />
+          <span className="hero__chip-strip">
+            <span className="hero__chip-brand">PANTONE<sup>®</sup></span>
+            <span>{aqua.code} TCX</span>
+            <span className="hero__chip-name">{aqua.name}</span>
+          </span>
+        </div>
+      </div>
+      <div ref={copy} className={`hero__copy ${aside ? "is-aside" : ""}`}>
         <h1 id="hero-title">Season 27, Aqua Splash</h1>
         <p className="hero__line">{products.length} pieces in the colour of 2027. Clothes for the pause between waves.</p>
-        <Link to="/shop" className="btn btn--paper">Shop the collection</Link>
+        <div className="hero__actions">
+          <Link to="/shop" className="btn btn--paper">Shop the collection</Link>
+          <Link to="/fit" className="btn btn--ghost">Dress the form</Link>
+        </div>
       </div>
     </section>
   );

@@ -1,3 +1,5 @@
+import { BOTTOMS, DEFAULT_LOOK, LAYERS, TOPS, type Look } from "@/features/fit/outfit";
+import { Price } from "@/components/Price";
 import { Link, useParams } from "@tanstack/react-router";
 import { useState } from "react";
 import { ProductTile } from "@/components/ProductTile";
@@ -6,6 +8,10 @@ import { bag } from "@/features/bag/bag";
 import { BreakClock } from "@/features/break-time/BreakClock";
 import { baht, categories, fieldOf, imageOf, productBySlug, products } from "@/features/catalog/products";
 import { NotFound } from "./NotFound";
+
+/** The fitting-room slot this piece goes in, if it can be worn on the form. */
+const fitLink = (slug: string): Partial<Look> | null =>
+  TOPS.some((x) => x.slug === slug) ? { top: slug } : LAYERS.some((x) => x.slug === slug) ? { layer: slug } : BOTTOMS.some((x) => x.slug === slug) ? { bottom: slug } : slug === "pool-cap" ? { cap: true } : null;
 
 export function ProductPage() {
   const { slug } = useParams({ from: "/shop/$slug" });
@@ -32,7 +38,10 @@ export function ProductPage() {
         <div className="pdp__info">
           <h1 id="pdp-title">{p.name} <span className="pdp__h1-colour">in {colors[p.color].name}</span></h1>
           <p className="pdp__fact">{p.fact} · BREAK Season 27</p>
-          <p className="pdp__price">{baht(p.price)}</p>
+          <p className="pdp__price">
+            <Price p={p} />
+            {p.sale ? <span className="tag-sale tag-sale--inline">Winter sale −{p.sale}%</span> : null}
+          </p>
           <p className="pdp__swatch">
             <span className="pdp__dot" style={{ background: colors[p.color].hex }} aria-hidden="true" />
             {colors[p.color].name} · {p.code}
@@ -54,6 +63,9 @@ export function ProductPage() {
           <button type="button" className="btn btn--wide" onClick={add}>
             Add to bag{chosen ? `, size ${chosen}` : ""}
           </button>
+          {fitLink(p.slug) && (
+            <Link to="/fit" search={{ ...DEFAULT_LOOK, ...fitLink(p.slug) }} className="pdp__fit">Try it on the form in the fitting room</Link>
+          )}
           <BreakClock compact />
           <p className="pdp__desc" data-rise="">{p.description}</p>
           <dl className="pdp__facts" data-rise="">

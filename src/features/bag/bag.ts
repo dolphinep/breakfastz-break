@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { productBySlug, type Product } from "@/features/catalog/products";
+import { priceOf, productBySlug, type Product } from "@/features/catalog/products";
 
 export type Line = { slug: string; size: string; qty: number };
 
@@ -65,7 +65,7 @@ export function useBag() {
   const s = useSyncExternalStore(subscribe, getSnapshot);
   const rich: RichLine[] = s.lines.map((l) => {
     const product = productBySlug(l.slug)!;
-    return { ...l, product, total: product.price * l.qty };
+    return { ...l, product, total: priceOf(product) * l.qty };
   });
   const count = rich.reduce((n, l) => n + l.qty, 0);
   const subtotal = rich.reduce((n, l) => n + l.total, 0);

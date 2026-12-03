@@ -20,6 +20,7 @@ export function Header() {
         <Link to="/shop" search={{ c: "jackets" }} className="nav__link">Jackets</Link>
         <Link to="/shop" search={{ c: "trousers" }} className="nav__link">Trousers</Link>
         <Link to="/shop" search={{}} className="nav__link" activeOptions={{ includeSearch: true }}>All</Link>
+        <Link to="/fit" className="nav__link">Fitting room</Link>
       </nav>
       <Link to="/" className="wordmark" aria-label="BREAK, home">BREAK</Link>
       <nav className="nav nav--right" aria-label="Site">
