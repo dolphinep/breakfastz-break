@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { DEFAULT_FIT } from "@/features/fit/outfit";
 import { Reveal } from "@/components/Reveal";
 import { colors, type ColorId } from "@/config/colors";
 import { bag } from "@/features/bag/bag";
@@ -30,7 +31,7 @@ function Hero() {
         <p className="hero__line">{products.length} pieces in the colour of 2027. Clothes for the pause between waves.</p>
         <div className="hero__actions">
           <Link to="/shop" className="btn btn--paper">Shop the collection</Link>
-          <Link to="/fit" className="btn btn--ghost">Dress the form</Link>
+          <Link to="/fit" search={DEFAULT_FIT} className="btn btn--ghost">Fitting room</Link>
         </div>
       </div>
     </section>

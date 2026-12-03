@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { DEFAULT_FIT } from "@/features/fit/outfit";
 import { ShoppingBag } from "lucide-react";
 import { bag, useBag } from "@/features/bag/bag";
 
@@ -20,7 +21,7 @@ export function Header() {
         <Link to="/shop" search={{ c: "jackets" }} className="nav__link">Jackets</Link>
         <Link to="/shop" search={{ c: "trousers" }} className="nav__link">Trousers</Link>
         <Link to="/shop" search={{}} className="nav__link" activeOptions={{ includeSearch: true }}>All</Link>
-        <Link to="/fit" className="nav__link">Fitting room</Link>
+        <Link to="/fit" search={DEFAULT_FIT} className="nav__link">Fitting room</Link>
       </nav>
       <Link to="/" className="wordmark" aria-label="BREAK, home">BREAK</Link>
       <nav className="nav nav--right" aria-label="Site">

@@ -7,7 +7,7 @@ import { BagDrawer } from "@/features/bag/BagDrawer";
 import type { Category } from "@/features/catalog/products";
 import { CheckoutPage } from "@/pages/CheckoutPage";
 import { FitPage } from "@/pages/FitPage";
-import { readLook, type Look } from "@/features/fit/outfit";
+import { readFit, type Fit } from "@/features/fit/outfit";
 import { HomePage } from "@/pages/HomePage";
 import { NotFound } from "@/pages/NotFound";
 import { ProductPage } from "@/pages/ProductPage";
@@ -50,7 +50,7 @@ export const productRoute = createRoute({
 const fitRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/fit",
-  validateSearch: (s: Record<string, unknown>): Look => readLook(s),
+  validateSearch: (s: Record<string, unknown>): Fit => readFit(s),
   component: FitPage,
 });
 
