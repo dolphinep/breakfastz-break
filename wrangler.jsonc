@@ -1,0 +1,10 @@
+// Cloudflare Workers static assets (Workers Builds runs `wrangler deploy` after `bun run build`).
+// SPA routing lives here: a `/* /index.html 200` rule in _redirects is rejected as an infinite loop.
+{
+  "name": "breakfastz-break",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
