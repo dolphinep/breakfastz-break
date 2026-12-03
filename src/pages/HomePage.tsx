@@ -4,9 +4,11 @@ import { Reveal } from "@/components/Reveal";
 import { colors, type ColorId } from "@/config/colors";
 import { bag } from "@/features/bag/bag";
 import { BreakClock } from "@/features/break-time/BreakClock";
-import { baht, fieldOf, imageOf, productBySlug, products } from "@/features/catalog/products";
+import { CURRENT, baht, collections, fieldOf, imageOf, productBySlug, products } from "@/features/catalog/products";
 import { contrast } from "@/lib/contrast";
 import { useChipAside } from "@/features/hero/useChipAside";
+
+const aquaCount = products.filter((p) => p.collection === "aqua").length;
 
 function Hero() {
   const { chip, copy, aside } = useChipAside();
@@ -27,10 +29,11 @@ function Hero() {
         </div>
       </div>
       <div ref={copy} className={`hero__copy ${aside ? "is-aside" : ""}`}>
-        <h1 id="hero-title">Season 27, Aqua Splash</h1>
-        <p className="hero__line">{products.length} pieces in the colour of 2027. Clothes for the pause between waves.</p>
+        <p className="hero__kicker">New collection · {CURRENT.when}</p>
+        <h1 id="hero-title">Aqua Splash</h1>
+        <p className="hero__line">{aquaCount} pieces in the colour of 2027. Clothes for the pause between waves.</p>
         <div className="hero__actions">
-          <Link to="/shop" className="btn btn--paper">Shop the collection</Link>
+          <Link to="/shop" search={{ col: "aqua" }} className="btn btn--paper">Shop Aqua Splash</Link>
           <Link to="/fit" search={DEFAULT_FIT} className="btn btn--ghost">Fitting room</Link>
         </div>
       </div>
@@ -55,7 +58,7 @@ function Showcase() {
               <span className="showcase__fact">{p.fact} · {baht(p.price)}</span>
             </p>
             <div className="showcase__actions">
-              <button type="button" className="btn" onClick={() => bag.add(p.slug, size)}>Add size {size}</button>
+              <button type="button" className="btn" onClick={() => bag.add(p.slug, p.colours[0], size)}>Add size {size}</button>
               <Link to="/shop/$slug" params={{ slug: p.slug }} className="btn btn--paper">Details</Link>
             </div>
           </div>
@@ -66,9 +69,10 @@ function Showcase() {
 }
 
 function Thumb({ slug }: { slug: string }) {
+  const p = productBySlug(slug)!;
   return (
     <span className="thumb">
-      <img src={imageOf({ slug })} alt="" width={64} height={80} loading="lazy" />
+      <img src={imageOf(p)} alt="" width={64} height={80} loading="lazy" />
     </span>
   );
 }
@@ -79,8 +83,12 @@ function Intro() {
       <h2 id="intro-title" className="sr-only">What BREAK makes</h2>
       <Reveal>
         <p className="intro__statement">
-          Coats <Thumb slug="harbour-coat" />, trousers <Thumb slug="ebb-trousers" /> and knits <Thumb slug="ripple-knit" /> in
-          one colour a season.
+          Our newest collection: coats <Thumb slug="harbour-coat" />, trousers <Thumb slug="ebb-trousers" /> and
+          knits <Thumb slug="ripple-knit" /> in the colour of 2027.
+        </p>
+        <p className="intro__after">
+          Before it came Cloud <Thumb slug="cirrus-shirt" /> and Cocoa <Thumb slug="ember-overcoat" />. Both are still in the
+          shop. <a href="#earlier">See the earlier collections</a>
         </p>
       </Reveal>
     </section>
@@ -115,7 +123,7 @@ function Lookbook() {
   );
 }
 
-// Sample season calendar for the demo store.
+// Sample release calendar of the collection for the demo store.
 const DROPS = [
   { name: "Harbour", items: "Harbour Coat, Ebb Tailored Trousers, Splash Tee", date: "1 Dec 2026", when: "Out now" },
   { name: "Current", items: "Current Chore Jacket, Tide Pleated Trousers, Ripple Knit", date: "12 Dec 2026", when: "Next" },
@@ -129,13 +137,13 @@ function Drops() {
     <section className="drops" id="drops" aria-labelledby="drops-title">
       <div className="drops__head">
         <h2 id="drops-title">
-          <span>Season</span>
+          <span>Aqua</span>
           <span className="drops__gap" aria-hidden="true" />
-          <span>27</span>
+          <span>Splash</span>
         </h2>
       </div>
       <div className="drops__track" aria-hidden="true">
-        <img className="drops__object" src={imageOf({ slug: "pool-cap" })} alt="" width={320} height={400} loading="lazy" />
+        <img className="drops__object" src={imageOf(productBySlug("pool-cap")!)} alt="" width={320} height={400} loading="lazy" />
       </div>
       <ul className="drops__list">
         {DROPS.map((d) => (
@@ -151,12 +159,55 @@ function Drops() {
 }
 
 const SWATCHES: { id: ColorId; use: string }[] = [
-  { id: "aqua", use: "The season. Fields, buttons, tiles." },
+  { id: "aqua", use: "The collection. Fields, buttons, tiles." },
   { id: "deep", use: "Every word on the page." },
   { id: "sand", use: "The one neutral, for trousers and canvas." },
   { id: "foam", use: "A lighter step of the aqua." },
   { id: "paper", use: "The ground." },
 ];
+
+/** The collections before Aqua Splash, still on sale until they run out. Each panel sits on a light colour of its own. */
+const EARLIER_FIELD: Record<string, ColorId> = { cloud: "cloud", cocoa: "oat" };
+
+function Earlier() {
+  const old = collections.filter((c) => !c.current);
+  return (
+    <section className="earlier" id="earlier" aria-labelledby="earlier-title">
+      <h2 id="earlier-title" data-rise="">Earlier collections, still in the shop</h2>
+      <div className="earlier__grid">
+        {old.map((c) => {
+          const items = products.filter((p) => p.collection === c.id);
+          const most = Math.max(...items.map((p) => p.sale ?? 0));
+          return (
+            <article key={c.id} className="shelf-card" data-rise="" style={{ background: colors[EARLIER_FIELD[c.id] ?? "paper"].hex }}>
+              <header className="shelf-card__head">
+                <h3>{c.name}</h3>
+                <p className="shelf-card__when">{c.when}</p>
+                <span className="shelf__chips" aria-hidden="true">
+                  {c.colours.map((k) => <span key={k} style={{ background: colors[k].hex }} />)}
+                </span>
+              </header>
+              <p className="shelf-card__line">{c.line}</p>
+              <ul className="shelf-card__items">
+                {items.slice(0, 3).map((p) => (
+                  <li key={p.slug}>
+                    <Link to="/shop/$slug" params={{ slug: p.slug }} style={{ background: fieldOf(p) }}>
+                      <img src={imageOf(p)} alt={p.name} width={448} height={560} loading="lazy" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="shelf-card__foot">
+                <span>{items.length} pieces{most ? `, up to ${most}% off` : ""}</span>
+                <Link to="/shop" search={{ col: c.id }} className="btn">Shop {c.name}</Link>
+              </p>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
 
 function Colour() {
   return (
@@ -212,6 +263,7 @@ export function HomePage() {
       <Intro />
       <Lookbook />
       <Drops />
+      <Earlier />
       <Colour />
       <BreakTime />
     </>

@@ -1,7 +1,8 @@
 import { useSyncExternalStore } from "react";
-import { priceOf, productBySlug, type Product } from "@/features/catalog/products";
+import type { ColorId } from "@/config/colors";
+import { MOVED, colourOf, priceOf, productBySlug, type Product } from "@/features/catalog/products";
 
-export type Line = { slug: string; size: string; qty: number };
+export type Line = { slug: string; colour: ColorId; size: string; qty: number };
 
 const KEY = "break.bag.v1";
 const listeners = new Set<() => void>();
@@ -12,7 +13,14 @@ function read(): Line[] {
   try {
     const raw = localStorage.getItem(KEY);
     const parsed: unknown = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? (parsed as Line[]).filter((l) => productBySlug(l.slug)) : [];
+    if (!Array.isArray(parsed)) return [];
+    // lines saved before colours existed: give them the piece's first colour (and follow moved pieces)
+    return (parsed as Partial<Line>[]).flatMap((l) => {
+      const moved = l.slug ? MOVED[l.slug] : undefined;
+      const p = productBySlug(moved?.slug ?? l.slug ?? "");
+      if (!p || !l.size || !l.qty) return [];
+      return [{ slug: p.slug, colour: colourOf(p, moved?.colour ?? l.colour), size: l.size, qty: l.qty }];
+    });
   } catch {
     return [];
   }
@@ -24,18 +32,18 @@ function emit() {
 }
 
 export const bag = {
-  add(slug: string, size: string) {
-    const hit = lines.find((l) => l.slug === slug && l.size === size);
+  add(slug: string, colour: ColorId, size: string) {
+    const same = (l: Line) => l.slug === slug && l.colour === colour && l.size === size;
+    const hit = lines.find(same);
     lines = hit
       ? lines.map((l) => (l === hit ? { ...l, qty: Math.min(9, l.qty + 1) } : l))
-      : [...lines, { slug, size, qty: 1 }];
+      : [...lines, { slug, colour, size, qty: 1 }];
     open = true;
     emit();
   },
-  setQty(slug: string, size: string, qty: number) {
-    lines = qty <= 0
-      ? lines.filter((l) => !(l.slug === slug && l.size === size))
-      : lines.map((l) => (l.slug === slug && l.size === size ? { ...l, qty: Math.min(9, qty) } : l));
+  setQty(line: Pick<Line, "slug" | "colour" | "size">, qty: number) {
+    const same = (l: Line) => l.slug === line.slug && l.colour === line.colour && l.size === line.size;
+    lines = qty <= 0 ? lines.filter((l) => !same(l)) : lines.map((l) => (same(l) ? { ...l, qty: Math.min(9, qty) } : l));
     emit();
   },
   clear() {

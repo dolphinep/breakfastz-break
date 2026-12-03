@@ -1,8 +1,11 @@
 import { colors, type ColorId } from "@/config/colors";
 import { priceOf, productBySlug, type Product } from "@/features/catalog/products";
 
+/** A piece of a look in the colour it is photographed in. */
+export type Piece = Product & { colour: ColorId };
+
 /**
- * The fitting room: six looks of the season photographed on four generated models (S, M, L, XL), each worn three
+ * The fitting room: six looks of Aqua Splash photographed on four generated models (S, M, L, XL), each worn three
  * ways and with two hems (assets/gen/fit/run.py → public/fit/<form>/<look>-<wear>-<hem>.webp).
  * Everything is kept in the URL so a look can be sent.
  */
@@ -25,14 +28,14 @@ export const WEARS: { id: Wear; label: string }[] = [
   { id: "in", label: "Tucked in" },
 ];
 
-export type LookDef = { id: LookId; name: string; pieces: string[] };
+export type LookDef = { id: LookId; name: string; pieces: [slug: string, colour: ColorId][] };
 export const LOOKS: LookDef[] = [
-  { id: "tonal", name: "One colour", pieces: ["splash-tee", "ebb-trousers"] },
-  { id: "suit", name: "The coat on top", pieces: ["splash-tee", "ebb-trousers", "harbour-coat"] },
-  { id: "sand", name: "Deep and sand", pieces: ["deep-tee", "drift-trousers"] },
-  { id: "knit", name: "Knit and pleats", pieces: ["ripple-knit", "tide-pleat"] },
-  { id: "work", name: "Workwear", pieces: ["deep-tee", "pier-cargo", "current-jacket"] },
-  { id: "pool", name: "By the pool", pieces: ["splash-tee", "wave-shorts", "tide-hoodie"] },
+  { id: "tonal", name: "One colour", pieces: [["splash-tee", "aqua"], ["ebb-trousers", "aqua"]] },
+  { id: "suit", name: "The coat on top", pieces: [["splash-tee", "aqua"], ["ebb-trousers", "aqua"], ["harbour-coat", "aqua"]] },
+  { id: "sand", name: "Deep and sand", pieces: [["splash-tee", "deep"], ["drift-trousers", "sand"]] },
+  { id: "knit", name: "Knit and pleats", pieces: [["ripple-knit", "aqua"], ["tide-pleat", "deep"]] },
+  { id: "work", name: "Workwear", pieces: [["splash-tee", "deep"], ["pier-cargo", "deep"], ["current-jacket", "aqua"]] },
+  { id: "pool", name: "By the pool", pieces: [["splash-tee", "aqua"], ["wave-shorts", "aqua"], ["tide-hoodie", "aqua"]] },
 ];
 
 export const DEFAULT_FIT: Fit = { form: "M", look: "suit", wear: "half", hem: "full" };
@@ -57,11 +60,15 @@ export const photoOf = (f: Fit) => `/fit/${f.form}/${f.look}-${f.wear}-${f.hem}.
 export const hemsFor = (look: LookId): { id: Hem; label: string }[] =>
   look === "pool" ? [{ id: "full", label: "Straight hem" }] : [{ id: "full", label: "Full length" }, { id: "roll", label: "Rolled twice" }];
 
-/** The first look that has this piece (for "try it on" links from a product page). */
-export const lookWith = (slug: string) => LOOKS.find((l) => l.pieces.includes(slug));
+/** The first look that has this piece, in this colour if one does (for "try it on" links from a product page). */
+export const lookWith = (slug: string, colour?: ColorId) =>
+  LOOKS.find((l) => l.pieces.some(([s, c]) => s === slug && c === colour)) ?? LOOKS.find((l) => l.pieces.some(([s]) => s === slug));
 
-export function piecesOf(f: Fit): Product[] {
-  return lookOf(f.look).pieces.map((s) => productBySlug(s)).filter((p): p is Product => !!p);
+export function piecesOf(f: Fit): Piece[] {
+  return lookOf(f.look).pieces.flatMap(([s, colour]) => {
+    const p = productBySlug(s);
+    return p ? [{ ...p, colour }] : [];
+  });
 }
 
 /** The size to put in the bag for each piece on a model of this size. */
@@ -76,11 +83,11 @@ export const totalOf = (f: Fit) => piecesOf(f).reduce((a, p) => a + priceOf(p), 
 
 /** One line on how the colours of the look work together. */
 export function colourNote(f: Fit): { tones: ColorId[]; line: string } {
-  const tones = [...new Set(piecesOf(f).map((p) => p.color))];
+  const tones = [...new Set(piecesOf(f).map((p) => p.colour))];
   const has = (c: ColorId) => tones.includes(c);
   let line: string;
-  if (tones.length === 1) line = `Tonal: ${colors[tones[0]].name} from head to toe, the way the season is cut.`;
-  else if (has("sand")) line = `${colors.deep.name} with the season's one neutral, ${colors.sand.name}. Soft, and easy to wear every day.`;
+  if (tones.length === 1) line = `Tonal: ${colors[tones[0]].name} from head to toe, the way Aqua Splash is cut.`;
+  else if (has("sand")) line = `${colors.deep.name} with the collection's one neutral, ${colors.sand.name}. Soft, and easy to wear every day.`;
   else if (has("aqua") && has("deep")) line = `Two tones of water: ${colors.aqua.name} next to ${colors.deep.name}. The dark piece gives the light one its edge.`;
   else line = tones.map((t) => colors[t].name).join(" with ") + ".";
   return { tones, line };

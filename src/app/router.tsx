@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { SaleBar } from "@/components/SaleBar";
 import { BagDrawer } from "@/features/bag/BagDrawer";
-import type { Category } from "@/features/catalog/products";
+import { collections, type Category, type CollectionId } from "@/features/catalog/products";
 import { CheckoutPage } from "@/pages/CheckoutPage";
 import { FitPage } from "@/pages/FitPage";
 import { readFit, type Fit } from "@/features/fit/outfit";
@@ -36,14 +36,17 @@ const homeRoute = createRoute({ getParentRoute: () => rootRoute, path: "/", comp
 const shopRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/shop",
-  validateSearch: (s: Record<string, unknown>): { c?: Category | "sale" } =>
-    typeof s.c === "string" ? { c: s.c as Category | "sale" } : {},
+  validateSearch: (s: Record<string, unknown>): { c?: Category | "sale"; col?: CollectionId } => ({
+    ...(typeof s.c === "string" ? { c: s.c as Category | "sale" } : {}),
+    ...(collections.some((x) => x.id === s.col) ? { col: s.col as CollectionId } : {}),
+  }),
   component: ShopPage,
 });
 
 export const productRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/shop/$slug",
+  validateSearch: (s: Record<string, unknown>): { colour?: string } => (typeof s.colour === "string" ? { colour: s.colour } : {}),
   component: ProductPage,
 });
 

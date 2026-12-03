@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { colors } from "@/config/colors";
 import { useState } from "react";
 import { site } from "@/config/site";
 import { bag, useBag } from "@/features/bag/bag";
@@ -40,13 +41,16 @@ export function CheckoutPage() {
             </thead>
             <tbody>
               {lines.map((l) => (
-                <tr key={`${l.slug}-${l.size}`}>
+                <tr key={`${l.slug}-${l.colour}-${l.size}`}>
                   <td>
                     <span className="summary__item">
-                      <span className="line__thumb" style={{ background: fieldOf(l.product) }}>
-                        <img src={imageOf(l.product)} alt="" width={64} height={80} />
+                      <span className="line__thumb" style={{ background: fieldOf(l.product, l.colour) }}>
+                        <img src={imageOf(l.product, l.colour)} alt="" width={64} height={80} />
                       </span>
-                      {l.product.name}
+                      <span>
+                        {l.product.name}
+                        <span className="summary__colour">{colors[l.colour].name}</span>
+                      </span>
                     </span>
                   </td>
                   <td>{l.size}</td>

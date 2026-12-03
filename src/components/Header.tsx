@@ -18,9 +18,8 @@ export function Header() {
   return (
     <header className="header">
       <nav className="nav nav--left" aria-label="Collection">
-        <Link to="/shop" search={{ c: "jackets" }} className="nav__link">Jackets</Link>
-        <Link to="/shop" search={{ c: "trousers" }} className="nav__link">Trousers</Link>
-        <Link to="/shop" search={{}} className="nav__link" activeOptions={{ includeSearch: true }}>All</Link>
+        <Link to="/shop" search={{ col: "aqua" }} className="nav__link" activeOptions={{ includeSearch: true }}>Aqua Splash</Link>
+        <Link to="/shop" search={{}} className="nav__link" activeOptions={{ includeSearch: true }}>Shop all</Link>
         <Link to="/fit" search={DEFAULT_FIT} className="nav__link">Fitting room</Link>
       </nav>
       <Link to="/" className="wordmark" aria-label="BREAK, home">BREAK</Link>

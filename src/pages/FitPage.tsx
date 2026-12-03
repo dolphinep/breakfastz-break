@@ -43,7 +43,7 @@ export function FitPage() {
   ], [fit]);
 
   const addAll = () => {
-    for (const p of pieces) bag.add(p.slug, sizeFor(p, fit.form));
+    for (const p of pieces) bag.add(p.slug, p.colour, sizeFor(p, fit.form));
     setAdded(true);
   };
 
@@ -55,7 +55,7 @@ export function FitPage() {
         </div>
         <div className="fit__panel">
           <h1 id="fit-title">Fitting room</h1>
-          <p className="fit__lead">Six looks of Season 27 on four bodies. Pick a size, tuck the shirt, roll the hem.</p>
+          <p className="fit__lead">Six looks from Aqua Splash on four bodies. Pick a size, tuck the shirt, roll the hem.</p>
 
           <fieldset className="fit__q" data-rise="">
             <legend>The look</legend>
@@ -88,8 +88,8 @@ export function FitPage() {
             <ul className="fit__list">
               {pieces.map((p) => (
                 <li key={p.slug}>
-                  <img src={imageOf(p)} alt="" width={56} height={70} loading="lazy" style={{ background: fieldOf(p) }} />
-                  <Link to="/shop/$slug" params={{ slug: p.slug }}>{p.name}</Link>
+                  <img src={imageOf(p, p.colour)} alt="" width={56} height={70} loading="lazy" style={{ background: fieldOf(p, p.colour) }} />
+                  <Link to="/shop/$slug" params={{ slug: p.slug }} search={{ colour: p.colour }}>{p.name}</Link>
                   <span>Size {sizeFor(p, fit.form)} · <Price p={p} /></span>
                 </li>
               ))}

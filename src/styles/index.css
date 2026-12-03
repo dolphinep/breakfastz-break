@@ -1,4 +1,4 @@
-/* BREAK — Season 27, Aqua Splash. Flat fields, one ink, square corners. */
+/* BREAK — collections in flat fields, one ink, square corners. Newest: Aqua Splash. */
 :root {
   --aqua: #85ced1; /* ≈ PANTONE 14-4812 Aqua Splash (TCX) */
   --deep: #0e3b40;
@@ -302,8 +302,8 @@ p { margin: 0; }
 .pdp__info h1 { font-size: var(--step-head); }
 .pdp__th { font-size: var(--step-lead); margin-top: -8px; }
 .pdp__price { font-size: var(--step-lead); font-weight: 600; font-variant-numeric: tabular-nums; }
-.pdp__swatch { display: flex; align-items: center; gap: 10px; font-size: 1rem; }
-.pdp__dot { width: 28px; height: 28px; border-radius: 50%; }
+
+
 .sizes { border: 0; margin: 0; padding: 0; }
 .sizes legend { font-weight: 600; font-size: 1rem; margin-bottom: 8px; }
 .sizes__row { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -467,4 +467,71 @@ p { margin: 0; }
 @media (max-width: 640px) {
   .salebar p { flex-wrap: nowrap; white-space: nowrap; font-size: 0.875rem; gap: 10px; }
   .salebar__more { display: none; }
+}
+
+/* ---------- Collections and colours ---------- */
+.hero__kicker { font-size: 1rem; font-weight: 600; letter-spacing: 0.02em; }
+.intro__after { font-size: var(--step-lead); line-height: 1.4; text-align: center; }
+.intro__after a { font-weight: 600; text-underline-offset: 4px; white-space: nowrap; }
+
+.shelf__chips { display: inline-flex; gap: 6px; }
+.shelf__chips span { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(14 59 64 / 0.18); }
+
+.earlier { padding: var(--gap-section) var(--margin) 0; }
+.earlier > h2 { font-size: var(--step-head); max-width: 16ch; margin-bottom: 40px; line-height: 1.05; letter-spacing: -0.02em; }
+.earlier__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.shelf-card { display: grid; gap: 20px; padding: clamp(20px, 3vw, 40px); align-content: start; }
+.shelf-card__head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.shelf-card__head h3 { font-size: clamp(2.25rem, 1.2rem + 3vw, 4rem); letter-spacing: -0.03em; line-height: 1; }
+.shelf-card__when { font-size: 1rem; font-weight: 600; }
+.shelf-card__head .shelf__chips { margin-left: auto; align-self: center; }
+.shelf-card__line { max-width: 40ch; }
+.shelf-card__items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.shelf-card__items a { display: block; aspect-ratio: 4 / 5; overflow: hidden; }
+.shelf-card__items img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms var(--ease); }
+.shelf-card__items a:hover img { transform: scale(1.05); }
+.shelf-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 1rem; font-weight: 600; }
+
+.shop__head { align-items: end; }
+.shop__sub { max-width: 46ch; }
+.filters--col { margin-bottom: 0; }
+.filters--col + .filters { margin-top: 8px; }
+.filter__chip { width: 16px; height: 16px; border-radius: 50%; margin-right: 10px; box-shadow: inset 0 0 0 1px rgb(14 59 64 / 0.25); }
+.filter__new { margin-left: 10px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.shelf + .shelf { margin-top: clamp(64px, 8vw, 120px); }
+.shelf__head { display: flex; align-items: baseline; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 20px; }
+.shelf__head h2 { font-size: var(--step-head); letter-spacing: -0.02em; line-height: 1; }
+.shelf__head h2 a { text-decoration: none; }
+.shelf__head h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.shelf__when { font-size: 1rem; }
+.shelf__head .shelf__chips { margin-left: auto; align-self: center; }
+.shop__none { font-size: var(--step-lead); }
+
+.tile__colours { display: flex; align-items: center; gap: 5px; margin-top: 6px; }
+.tile__dot { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(14 59 64 / 0.2); }
+.tile__count { margin-left: 4px; font-size: 0.8125rem; }
+
+.pdp__collection { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; font-size: 1rem; font-weight: 600; }
+.pdp__collection a { text-underline-offset: 3px; }
+.pdp__archive { background: var(--sand); padding: 2px 10px; font-size: 0.8125rem; letter-spacing: 0.04em; }
+.swatches { border: 0; margin: 0; padding: 0; }
+.swatches legend { font-weight: 600; font-size: 1rem; margin-bottom: 8px; }
+.swatches__name { font-weight: 400; margin-left: 8px; }
+.swatches__row { display: flex; flex-wrap: wrap; gap: 10px; }
+.swatch { position: relative; display: grid; justify-items: center; gap: 6px; cursor: pointer; }
+.swatch input { position: absolute; opacity: 0; pointer-events: none; }
+.swatch__chip { display: block; width: 72px; aspect-ratio: 4 / 5; overflow: hidden; outline: 2px solid transparent; outline-offset: 2px; transition: outline-color 160ms var(--ease); }
+.swatch__chip img { width: 100%; height: 100%; object-fit: cover; }
+.swatch:hover .swatch__chip { outline-color: var(--aqua); }
+.swatch input:checked ~ .swatch__chip { outline: 3px solid var(--ink); }
+.swatch input:focus-visible ~ .swatch__chip { outline: 3px solid var(--ink); outline-offset: 5px; }
+.swatch__dot { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(14 59 64 / 0.2); }
+.summary__colour { display: block; font-size: 0.875rem; }
+
+@media (max-width: 900px) {
+  .earlier__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .intro__after { text-align: left; }
+  .shelf__head .shelf__chips, .shelf-card__head .shelf__chips { margin-left: 0; }
 }

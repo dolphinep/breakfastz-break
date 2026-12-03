@@ -23,12 +23,14 @@ export function Footer() {
       <div className="footer__cols" data-rise="">
         <nav aria-label="Shop">
           <Link to="/shop">All pieces</Link>
+          <Link to="/shop" search={{ col: "aqua" }}>Aqua Splash</Link>
+          <Link to="/" hash="earlier">Earlier collections</Link>
           <Link to="/shop" search={{ c: "tops" }}>Tees &amp; shirts</Link>
           <Link to="/shop" search={{ c: "jackets" }}>Jackets &amp; coats</Link>
           <Link to="/shop" search={{ c: "trousers" }}>Trousers</Link>
           <Link to="/shop" search={{ c: "goods" }}>Accessories</Link>
         </nav>
-        <nav aria-label="Season">
+        <nav aria-label="Aqua Splash">
           <Link to="/" hash="lookbook">Lookbook</Link>
           <Link to="/" hash="drops">Drops</Link>
           <Link to="/" hash="colour">The colour</Link>

@@ -1,5 +1,6 @@
 import { Price } from "@/components/Price";
 import { Link } from "@tanstack/react-router";
+import { colors } from "@/config/colors";
 import { Minus, Plus, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { BreakClock } from "@/features/break-time/BreakClock";
@@ -41,19 +42,19 @@ export function BagDrawer() {
           <>
             <ul className="drawer__lines">
               {lines.map((l) => (
-                <li key={`${l.slug}-${l.size}`} className="line">
-                  <span className="line__thumb" style={{ background: fieldOf(l.product) }}>
-                    <img src={imageOf(l.product)} alt="" width={96} height={120} />
+                <li key={`${l.slug}-${l.colour}-${l.size}`} className="line">
+                  <span className="line__thumb" style={{ background: fieldOf(l.product, l.colour) }}>
+                    <img src={imageOf(l.product, l.colour)} alt="" width={96} height={120} />
                   </span>
                   <span className="line__body">
                     <span className="line__name">{l.product.name}</span>
-                    <span className="line__meta">Size {l.size} · <Price p={l.product} /></span>
+                    <span className="line__meta">{colors[l.colour].name} · size {l.size} · <Price p={l.product} /></span>
                     <span className="qty">
-                      <button type="button" aria-label={`One less ${l.product.name}`} onClick={() => bag.setQty(l.slug, l.size, l.qty - 1)}>
+                      <button type="button" aria-label={`One less ${l.product.name}`} onClick={() => bag.setQty(l, l.qty - 1)}>
                         <Minus size={16} aria-hidden="true" />
                       </button>
                       <span aria-label="Quantity">{l.qty}</span>
-                      <button type="button" aria-label={`One more ${l.product.name}`} onClick={() => bag.setQty(l.slug, l.size, l.qty + 1)}>
+                      <button type="button" aria-label={`One more ${l.product.name}`} onClick={() => bag.setQty(l, l.qty + 1)}>
                         <Plus size={16} aria-hidden="true" />
                       </button>
                     </span>
