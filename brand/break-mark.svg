@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" role="img" aria-label="BREAK">
+  <!-- Block wordmark: each letter knocked out of its own field, bottoms on one line (the footer mark of the site). -->
+  <g font-family="Literata, Georgia, serif" font-weight="600" font-size="112" text-anchor="middle" fill="#0E3B40">
+    <rect x="0" y="0" width="100" height="200" fill="#85CED1"/><text x="50" y="148">B</text>
+    <rect x="105" y="44" width="100" height="156" fill="#E6DCC8"/><text x="155" y="160">R</text>
+    <rect x="210" y="20" width="100" height="180" fill="#D8EEEE"/><text x="260" y="154">E</text>
+    <rect x="315" y="68" width="100" height="132" fill="#85CED1"/><text x="365" y="168">A</text>
+    <rect x="420" y="32" width="100" height="168" fill="#F1F3F2"/><text x="470" y="158">K</text>
+  </g>
+</svg>
